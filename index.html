@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amores do Fabinho</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color: #000000;
+      overflow: auto;  /*aqui faz rolar a telaaaaaaaaaaaaaaaaa*/
+    }
+
+    img {
+      width: 200px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #sim {
+      background-color: #007bff;
+      color: white;
+    }
+
+    #nao {
+      background-color: #ff4c4c;
+      color: white;
+      position: absolute;
+    }
+
+    #mensagem {
+      margin-top: 20px;
+      font-size: 1.5em;
+      font-weight: bold;
+      color:#000000
+    }
+
+    ol {
+      margin-top: 15px;
+      text-align: left;
+      display: inline-block;
+      font-size: 1.2em;
+    }
+
+    .beneficios {
+      margin-top: 15px;
+      font-size: 1.3em;
+      font-weight: bold;
+    }
+
+    img {
+        width: 300px;
+        margin-bottom: 20px;
+    }
+    body {
+     background-color: #590083;
+    }
+  </style>
+</head>
+<body>
+
+  <img src="https://media1.tenor.com/m/ENvWZAC1oqsAAAAC/cat-tongue.gif" alt="Gato"> 
+  <h1>Bora sair para resenhar?</h1>
+  
+  <button id="sim">Sim</button>
+  <button id="nao">Não</button>
+
+  <div id="mensagem"></div>
+
+  <script>
+    const simBtn = document.getElementById('sim');
+    const naoBtn = document.getElementById('nao');
+    const mensagem = document.getElementById('mensagem');
+
+    // Posicionar botão "Não" inicialmente no centro
+    naoBtn.style.top = '50%';
+    naoBtn.style.left = '60%';
+
+    // Botão "Não" foge do mouse
+    naoBtn.addEventListener('mouseover', () => {
+      const maxX = window.innerWidth - naoBtn.offsetWidth;
+      const maxY = window.innerHeight - naoBtn.offsetHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      naoBtn.style.top = randomY + 'px';
+      naoBtn.style.left = randomX + 'px';
+    });
+
+    // Se clicar no "Não"
+    naoBtn.addEventListener('click', () => {
+      mensagem.innerHTML = `<div class="brilho">Não esta permetido recusar 😅</div>`;
+      naoBtn.style.display = 'none'; // opcional: esconde o botão depois que roda a parte que aperta
+    });
+
+    // Botão "Sim"
+    simBtn.addEventListener('click', () => {
+      mensagem.innerHTML = `
+        <div class="brilho">Obrigado!</div>
+        <div class="beneficios">Benefícios melhorados:</div>
+        <ol>
+          <li>vamos resenhar</li>
+          <li>iremos beber pra crl</li>
+          <li>faz mais de 1 semana q nao nos vemos (crime)</li>
+          <li>vai ser divertido</li>
+          <li>não é permetido desistir</li>
+        </ol>
+      `;
+    });
+  </script>
+
+</body>
+</html>
